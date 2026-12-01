@@ -1775,6 +1775,19 @@ p {
   overflow-wrap: anywhere;
 }
 
+.category-layout .category-card-title {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.category-layout .category-card-title:hover,
+.category-layout .category-card-title:focus-visible {
+  color: #1769a6;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .category-layout .category-card-description {
   margin: 0 0 16px;
   color: #617186;
