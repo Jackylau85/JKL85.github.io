@@ -178,15 +178,15 @@ def make_category_content(group_key, title, articles):
                     <p class="category-card-label">
                         {safe_title.upper()}
                     </p>
-                    <h3>{article_title}</h3>
+                    <h3>
+                        <a class="category-card-title"
+                           href="{article_filename}">
+                            {article_title}
+                        </a>
+                    </h3>
                     <p class="category-card-description">
                         {article_description}
                     </p>
-                    <a class="category-card-link"
-                       href="{article_filename}">
-                        Read Article
-                        <span aria-hidden="true">&rarr;</span>
-                    </a>
                 </article>
                 """
             )
