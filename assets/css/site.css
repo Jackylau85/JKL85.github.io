@@ -1940,3 +1940,67 @@ p {
     margin-top: 28px;
   }
 }
+
+
+/* Homepage section rhythm: alternate light and dark bands */
+.home-page .home-section-band {
+  position: relative;
+  box-sizing: border-box;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 48px max(24px, calc((100vw - 1120px) / 2));
+}
+
+.home-page .home-section-band--dark {
+  color: #f4f7fa;
+  background: #111a20;
+}
+
+.home-page .home-section-band--dark h2 {
+  color: #ffffff;
+}
+
+.home-page .home-section-band--dark > div > a {
+  color: #91c9f3 !important;
+}
+
+.home-page .home-section-band--dark > p {
+  color: #c3ced7 !important;
+}
+
+.home-page .home-section-band--dark .content-card {
+  border-color: #35434d;
+  background: #1d272e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16) !important;
+}
+
+.home-page .home-section-band--dark .content-card .page-kicker {
+  color: #91c9f3;
+}
+
+.home-page .home-section-band--dark .content-card h3,
+.home-page .home-section-band--dark .content-card h3 a {
+  color: #f5f7fa;
+}
+
+.home-page .home-section-band--dark .content-card p:not(.page-kicker) {
+  color: #c3ced7;
+}
+
+.home-page .home-section-band--dark .content-card h3 a:hover {
+  color: #91c9f3;
+}
+
+.home-page .home-section-band--soft {
+  background: #f3f5f7;
+}
+
+.home-page .home-section-band--soft .content-card {
+  background: #ffffff;
+}
+
+@media (max-width: 700px) {
+  .home-page .home-section-band {
+    padding: 38px 24px;
+  }
+}
