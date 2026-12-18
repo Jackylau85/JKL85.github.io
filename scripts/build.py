@@ -521,9 +521,38 @@ def main():
             generated.append(filename)
             print(f"Built: {output_path.relative_to(ROOT)}")
 
-    # Build standalone article pages.
+    # Build standalone article pages with reliable return navigation.
     for article in article_records:
         content = read_text(article["source_path"])
+
+        # Remove legacy article-level "Back to Home" links, some of which
+        # point to the previous GitHub Pages URL.
+        content = re.sub(
+            r'<a\\b[^>]*class=["\\']back["\\'][^>]*>.*?</a>',
+            "",
+            content,
+            flags=re.I | re.S,
+        )
+
+        category_title = next(
+            item["title"]
+            for item in category_pages["insights"]
+            if item["slug"] == article["category_slug"]
+        )
+        article_navigation = f"""
+            <nav class="article-list-navigation" aria-label="Article navigation">
+                <a class="article-list-navigation__category"
+                   href="{escape(article["category_slug"], quote=True)}.html">
+                    &larr; Back to {escape(category_title)} Articles
+                </a>
+                <a class="article-list-navigation__all"
+                   href="insights.html">
+                    Browse All Insights
+                </a>
+            </nav>
+        """
+        content = article_navigation + content + article_navigation
+
         output_path = OUTPUT_DIR / article["filename"]
         output_path.write_text(
             make_page(
