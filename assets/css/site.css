@@ -2004,3 +2004,48 @@ p {
     padding: 38px 24px;
   }
 }
+
+
+/* Article navigation: return to the full category list or Insights index */
+.article-list-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  max-width: var(--reading-width);
+  margin: 0 auto 28px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.article-list-navigation:last-child {
+  margin-top: 36px;
+  margin-bottom: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 0;
+}
+
+.article-list-navigation a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.article-list-navigation a:hover,
+.article-list-navigation a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 560px) {
+  .article-list-navigation {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+}
