@@ -528,7 +528,7 @@ def main():
         # Remove legacy article-level "Back to Home" links, some of which
         # point to the previous GitHub Pages URL.
         content = re.sub(
-            r'<a\\b[^>]*class=["\\']back["\\'][^>]*>.*?</a>',
+            r'<a\b[^>]*class=["\']back["\'][^>]*>.*?</a>',
             "",
             content,
             flags=re.I | re.S,
